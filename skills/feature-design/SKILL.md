@@ -5,7 +5,7 @@ description: Design a new product feature or redesign an existing flow before im
 
 # Feature design
 
-Make the feature a person would want to use. Show where they enter, what draws their attention, what decision they can make, and how they know it worked. The output is a design someone can inspect and build from. Keep production edits, delivery, and tracker work outside this skill. If the request also asks for implementation, complete the design decision first, then continue under the project's normal workflow.
+Make the feature a person would want to use. Show where they enter, what draws their attention, what decision they can make, and how they know it worked. The output is a design someone can inspect and build from. Keep production edits, delivery, and tracker work outside this skill. If the request also asks for implementation, advance only the scope marked Ready for implementation under the project's normal workflow. Revise or gather the missing evidence for unresolved decisions before building that part.
 
 ## Start with the decision
 
