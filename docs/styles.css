@@ -103,8 +103,8 @@ h2 { margin-bottom: 0; font-size: clamp(34px, 4vw, 48px); line-height: 1.05; let
 .install-intro { max-width: 360px; margin: 20px 0 25px; color: #c3ccd3; font-size: 14px; line-height: 1.7; }
 .secondary-install { margin: 15px 0 0; color: #b2bdc7; font-size: 11px; }
 .secondary-install a { color: #f5f3ec; text-decoration: underline; text-underline-offset: 3px; }
-.demo-link { grid-column: 2; justify-self: start; color: #f5f3ec; font-size: 12px; text-decoration: underline; text-decoration-color: #ff9679; text-underline-offset: 4px; }
-.demo-link:hover { color: #ffb09a; }
+.demo-link { display: inline-block; margin: 0 1.25rem 1.25rem; color: #243951; font-size: 1rem; text-underline-offset: 4px; }
+.demo-link:hover { color: #8b301d; }
 .button-light { background: #f5f3ec; color: var(--ink); }
 .button-light span { color: var(--signal); }
 .terminal { overflow: hidden; border: 1px solid #71809466; border-radius: 7px; background: #17283c; box-shadow: 0 19px 40px #0b192b35; }
@@ -132,7 +132,6 @@ h2 { margin-bottom: 0; font-size: clamp(34px, 4vw, 48px); line-height: 1.05; let
   .section-heading { max-width: 470px; }
   .evidence-grid { gap: 35px; }
   .install-grid { gap: 40px; }
-  .demo-link { grid-column: 1; }
 }
 @media (max-width: 600px) {
   body { font-size: 16px; }
