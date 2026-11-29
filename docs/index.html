@@ -3,64 +3,66 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f2eb">
-  <meta name="description" content="Feature Audit is a guided, evidence-first method for finding and independently verifying defects across a user journey.">
-  <title>Feature Audit — Follow the evidence</title>
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Review a feature across design, engineering, and product. Feature Audit tests what users experience and gives your team verified findings to act on.">
+  <title>Feature Audit · Design, engineering, and product review</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header wrap">
-    <a class="wordmark" href="#top" aria-label="Feature Audit home"><span class="mark" aria-hidden="true">FA</span><b>Feature Audit</b></a>
-    <nav aria-label="Main navigation"><a href="#method">Method</a><a href="#evidence">Evidence</a><a class="nav-install" href="#install">Install</a></nav>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap">
+    <a class="brand" href="#top">Feature Audit</a>
+    <nav aria-label="Main navigation">
+      <a href="#evidence">Example</a>
+      <a href="https://github.com/shanemhamilton/feature-audit">GitHub</a>
+    </nav>
   </header>
   <main id="main">
-    <section class="hero wrap" id="top">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-dot"></span> A field guide for product teams</p>
-        <h1>Follow the feature.<br><em>Find what breaks.</em></h1>
-        <p class="hero-intro">An agent skill for Codex, Claude Code, and Antigravity. Audit one user journey from first tap to the data and decisions it leaves behind.</p>
-        <div class="hero-actions"><a class="button button-primary" href="#install">Get the skill</a><a class="text-link" href="https://github.com/shanemhamilton/feature-audit">View on GitHub</a></div>
-      </div>
-      <aside class="hero-art" aria-label="Illustration of a reservation retry that creates a duplicate">
-        <div class="art-head"><span>WRITE PATH</span><span class="status"><i></i> failure mode</span></div>
-        <svg class="evidence-svg" viewBox="0 0 600 404" role="img" aria-labelledby="diagram-title diagram-desc" xmlns="http://www.w3.org/2000/svg">
-          <title id="diagram-title">Lost acknowledgement, retry, duplicate reservation</title>
-          <desc id="diagram-desc">The server commits reservation R-204. Its acknowledgement is lost, so the client retries. Without an idempotency safeguard, the server commits a second reservation, R-205.</desc>
-          <defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#34455a" stroke-opacity=".08" stroke-width="1"/></pattern><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#607085"/></marker><marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#ed694c"/></marker></defs>
-          <rect width="600" height="404" rx="13" fill="url(#grid)"/>
-          <text x="36" y="40" class="svg-label">CLIENT</text><text x="270" y="40" class="svg-label">NETWORK</text><text x="444" y="40" class="svg-label">SERVICE</text>
-          <path d="M76 57V364M300 57V364M500 57V364" class="lifeline"/>
-          <rect x="28" y="83" width="96" height="54" rx="8" class="node"/><text x="76" y="106" text-anchor="middle" class="node-title">Book ride</text><text x="76" y="123" text-anchor="middle" class="node-small">tap confirm</text>
-          <path d="M128 103H487" class="flow" marker-end="url(#arrow)"/><text x="292" y="93" text-anchor="middle" class="svg-small">create reservation</text>
-          <rect x="450" y="126" width="100" height="52" rx="8" class="commit"/><text x="500" y="148" text-anchor="middle" class="node-title">R-204</text><text x="500" y="164" text-anchor="middle" class="node-small">committed</text>
-          <path d="M482 191H177" class="lost"/><path d="M317 183l10 14m0-14 10 14" class="break"/><text x="294" y="216" text-anchor="middle" class="svg-small svg-red">acknowledgement lost</text>
-          <path d="M115 244H482" class="retry" marker-end="url(#arrow-red)"/><text x="300" y="235" text-anchor="middle" class="svg-small svg-red">automatic retry · same user action</text>
-          <rect x="450" y="269" width="100" height="52" rx="8" class="duplicate"/><text x="500" y="291" text-anchor="middle" class="node-title">R-205</text><text x="500" y="307" text-anchor="middle" class="node-small">also committed</text>
-          <path d="M128 293H487" class="retry" marker-end="url(#arrow-red)"/>
-          <rect x="26" y="341" width="548" height="39" rx="7" class="check-box"/><circle cx="44" cy="360" r="5" fill="#ed694c"/><text x="58" y="364" class="check-text">CHECK: one intent should produce one durable reservation</text>
-        </svg>
-        <div class="art-caption"><span>Observation to verify</span><strong>Does the retry preserve one intent—or create two records?</strong></div>
-      <a class="demo-link" href="https://github.com/shanemhamilton/feature-audit/tree/main/examples/reservation-retry">Try the reservation retry demo</a></aside>
+    <section class="wrap intro" aria-labelledby="headline">
+      <h1 id="headline">Does the feature work <br>the way people expect?</h1>
+      <p class="lead">Give your coding agent one user journey. Feature Audit compares the design with established practice, tests the implementation, and tells your team what to fix first.</p>
+      <a class="button" href="#install">Install the skill</a>
     </section>
-    <div class="ticker" aria-label="Audit dimensions"><div class="wrap ticker-inner"><span>Correctness</span><b>✳</b><span>Reliability</span><b>✳</b><span>Performance</span><b>✳</b><span>Usability & access</span><b>✳</b><span>Observability</span></div></div>
-    <section class="method section wrap" id="method">
-      <div class="section-heading"><p class="eyebrow">A repeatable method</p><h2>From broad feature<br>to <em>verified finding.</em></h2><p>Keep the investigation focused on what people are trying to do—and what the system does when conditions change.</p></div>
-      <div class="steps">
-        <article class="step"><span class="step-num">01</span><div><h3>Set the benchmark</h3><p>Research the category’s common pitfalls. Turn the most relevant expectations into specific checks before investigating.</p></div><span class="step-tag">criteria</span></article>
-        <article class="step"><span class="step-num">02</span><div><h3>Trace the whole journey</h3><p>Map screens, state changes, services, stored data and downstream effects. Mark what is exercised, source-traced or still unknown.</p></div><span class="step-tag">coverage</span></article>
-        <article class="step"><span class="step-num">03</span><div><h3>Exercise the edges</h3><p>Test ordinary use, then vary timing, input and failure points. Inspect the user result and the state it leaves behind.</p></div><span class="step-tag">evidence</span></article>
-        <article class="step"><span class="step-num">04</span><div><h3>Verify independently</h3><p>Give each candidate defect to a fresh verifier. Confirm the trigger and impact, disprove it, or leave it unresolved—with reasons.</p></div><span class="step-tag">verdict</span></article>
-        <article class="step"><span class="step-num">05</span><div><h3>Hand off useful work</h3><p>Prioritize confirmed defects, keep enhancements separate, and record coverage gaps honestly. File issues only when confirmed.</p></div><span class="step-tag">backlog</span></article>
+    <section class="wrap perspectives" id="method" aria-label="What the audit covers">
+      <div>
+        <h2>Design</h2>
+        <p>Can people tell what happened and what to do next? Compare the flow with public research, then check feedback, accessibility, and recovery.</p>
+      </div>
+      <div>
+        <h2>Engineering</h2>
+        <p>Does the result hold up when something fails? Trace the request from the interface to the stored data. Test a normal run, then interrupt it.</p>
+      </div>
+      <div>
+        <h2>Product</h2>
+        <p>Which issue matters most to users? See the impact of each verified defect, the evidence behind it, and the questions that still need testing.</p>
       </div>
     </section>
-    <section class="evidence section" id="evidence"><div class="wrap evidence-grid"><div><p class="eyebrow">Evidence over instinct</p><h2>Make the claim<br><em>earn its place.</em></h2></div><div class="evidence-copy"><p>A suspicious line of code is a lead. A bug report needs a trigger, expected and actual behavior, user impact, a source trace or reproduction, and a check that could distinguish the two.</p><div class="proof-list"><div><span>✓</span><p><b>Confirmed</b><br>The trigger and defect are established.</p></div><div><span>×</span><p><b>Rejected</b><br>A safeguard or contrary evidence rules it out.</p></div><div><span>?</span><p><b>Unresolved</b><br>A named gap still prevents a verdict.</p></div></div></div></div></section>
-    <section class="principles section wrap"><p class="eyebrow">A lighter footprint</p><div class="principles-grid"><h2>Rigorous where<br>it matters.</h2><div class="principle"><span>01</span><p><b>Right-size the work.</b> Focus effort on distinct questions, actual risk and available capacity.</p></div><div class="principle"><span>02</span><p><b>Use efficient routes.</b> Start bounded work with the least expensive capable subscription model; escalate when evidence or risk calls for it.</p></div><div class="principle"><span>03</span><p><b>Stay honest about gaps.</b> A blocked runtime check is missing evidence—not a clean bill of health.</p></div></div></section>
-    <section class="install-section" id="install"><div class="wrap install-grid"><div><p class="eyebrow">Bring it into your workflow</p><h2>Start with a<br><em>real user journey.</em></h2><p class="install-intro">Add the skill to your agent workflow, or use the preview-first installer from the repository.</p><a class="button button-light" href="https://github.com/shanemhamilton/feature-audit/releases/latest/download/feature-audit.zip">Download ZIP</a><p class="secondary-install"><a href="https://github.com/shanemhamilton/feature-audit">GitHub repository</a></p></div><div class="terminal" aria-label="Installation commands"><div class="terminal-bar"><span></span><span></span><span></span><i>Terminal</i></div><pre><code><span class="prompt">$</span> npx skills add shanemhamilton/feature-audit --skill feature-audit</code></pre><p class="terminal-foot">To review the user-level installer before applying it:</p><pre class="terminal-secondary"><code><span class="prompt">$</span> git clone https://github.com/shanemhamilton/feature-audit.git
-<span class="prompt">$</span> cd feature-audit
-<span class="prompt">$</span> python3 skills/feature-audit/scripts/install.py --dry-run
-<span class="prompt">$</span> python3 skills/feature-audit/scripts/install.py --apply</code></pre><p class="terminal-foot">Installation does not start an audit or change model and approval policies.</p></div></div></section>
+    <section id="evidence" class="example">
+      <div class="wrap split">
+        <div>
+          <p class="label">Example finding</p>
+          <h2>A retry reserves<br>two seats.</h2>
+          <p>The reservation test passes. It covers a second request after a successful confirmation. What happens if the first reservation succeeds and the confirmation gets lost?</p>
+          <a href="https://github.com/shanemhamilton/feature-audit/tree/main/examples/reservation-retry">Run the example on GitHub</a>
+        </div>
+        <dl>
+          <div><dt>Expected</dt><dd>Retrying the same request returns the original seat.</dd></div>
+          <div><dt>Observed</dt><dd>The first request saves seat 1. After the timeout, the retry saves seat 2 under the same request ID.</dd></div>
+          <div><dt>Fix criterion</dt><dd>Repeat the timeout and retry. Check that exactly one reservation exists and the caller gets the same seat.</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section id="install" class="wrap install">
+      <h2>Run your first audit</h2>
+      <p>From your project directory, install the skill for Codex, Claude Code, or Antigravity.</p>
+      <pre><code>npx skills add shanemhamilton/feature-audit --skill feature-audit</code></pre>
+      <p>Start a new agent session and give it a specific outcome to check. For example:</p>
+      <blockquote>Audit reservation retries. If confirmation times out, does trying again reserve another seat? Report findings only.</blockquote>
+      <div class="links">
+        <a href="https://github.com/shanemhamilton/feature-audit#try-it">Installation guide</a>
+        <a href="https://github.com/shanemhamilton/feature-audit/releases/latest/download/feature-audit.zip">Download ZIP</a>
+      </div>
+    </section>
   </main>
-  <footer class="site-footer wrap"><a class="wordmark" href="#top"><span class="mark" aria-hidden="true">FA</span><b>Feature Audit</b></a><p>Built for findings you can stand behind.</p><a href="https://github.com/shanemhamilton/feature-audit">Source on GitHub</a></footer>
 </body>
 </html>
