@@ -1,0 +1,21 @@
+# Research and precedents
+
+Use the closest relevant source to sharpen a design decision. The checks below are suggested applications of the sources. An example from another product supplies a hypothesis until you try it in this context.
+
+## What good design entails
+
+| Design decision | Research and practical application |
+| --- | --- |
+| Which problem and solution deserve investment? | Explore the problem, compare plausible solutions, and use small prototypes to learn what to keep. Ask what observation would make you change your direction. [Design Council’s Framework for Innovation](https://www.designcouncil.org.uk/resources/framework-for-innovation/) |
+| What should stand out? | Choose a typographic hierarchy that fits the work. Carbon distinguishes type for concentrated product work from expressive type for editorial settings. Try the same real content at the intended viewing size. See whether the value people need for their next decision wins attention. [IBM Carbon typography](https://carbondesignsystem.com/elements/typography/overview/) |
+| Does the composition hold together? | Use alignment and grouping to reveal relationships. Check the hierarchy again when text grows or reading direction changes. Judge expression in context, including whether it competes with the action. [Apple layout](https://developer.apple.com/design/human-interface-guidelines/layout) and [Apple typography](https://developer.apple.com/design/human-interface-guidelines/typography) |
+| Who can perceive and operate it? | For the web, identify applicable WCAG criteria and their exceptions before making a conformance claim. For native screens apply platform guidance in its own units. Specify how someone identifies the action, reaches it, operates it, and learns what changed. Verify runtime behavior on the target surface when it exists. [WCAG 2.2](https://www.w3.org/TR/WCAG22/), [Android accessibility](https://developer.android.com/design/ui/mobile/guides/foundations/accessibility), and [Apple accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility) |
+| What would show that people understand? | Give a likely user a believable goal without naming the control. Observe their first action, hesitation, recovery, and whether they recognize completion. A designer can walk the same scenario during critique and report it as expert inspection. [GOV.UK moderated usability testing](https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing) |
+
+## What exemplary features do at the moment of decision
+
+**Correct a consequential answer.** The UK Carer’s Allowance team observed people retracing the application before submitting. Its summary let them change one answer and return directly to review. Transfer this when people need confidence across several entries. For a single reversible preference, a review page adds work. Try changing one field from the summary and follow where focus and the other values go. [Firsthand service case study](https://dwpdigital.blog.gov.uk/2016/07/08/a-live-service-is-not-the-end-of-the-story/) and [GOV.UK check answers pattern](https://design-system.service.gov.uk/patterns/check-answers/)
+
+**See the difference while editing.** In Apple Photos, someone can compare an edit with the original while looking at the photo and can revert after saving. The object itself supplies feedback. Transfer the in-place comparison to a visual editing task. A hidden gesture alone would be a weak choice for an unfamiliar audience. Try comparing two states at the same scale, returning to the edit, and finding the equivalent action with the intended input methods. [Apple Photos editing and reversion](https://support.apple.com/en-nz/guide/iphone/iph2413db0ab/ios)
+
+**Know who sees a draft.** GitHub keeps pending review comments visible to the reviewer until they submit the review. This makes it possible to compose related feedback and choose when the author receives it. Batching helps when the set belongs together, and delays feedback when immediacy matters. Inspect the states before and after submission. What on screen tells the sender who can see the work now? [GitHub pull request review quickstart](https://docs.github.com/en/pull-requests/get-started/reviewing-pull-requests-quickstart)
