@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Review a feature across design, engineering, and product. Feature Audit tests what users experience and gives your team verified findings to act on.">
+  <meta name="description" content="Point Feature Audit at a feature to find clearer UI, smoother user journeys, and fixes your team can verify.">
   <title>Feature Audit · Design, engineering, and product review</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
@@ -19,36 +19,36 @@
   </header>
   <main id="main">
     <section class="wrap intro" aria-labelledby="headline">
-      <h1 id="headline">Does the feature work <br>the way people expect?</h1>
-      <p class="lead">Give your coding agent one user journey. Feature Audit compares the design with established practice, tests the implementation, and tells your team what to fix first.</p>
+      <h1 id="headline">Make any feature<br> easier to use.</h1>
+      <p class="lead">Point Feature Audit at a feature you want to improve. It shows you where people can get stuck, which UI changes would help, and what to fix first.</p>
       <a class="button" href="#install">Install the skill</a>
     </section>
     <section class="wrap perspectives" id="method" aria-label="What the audit covers">
       <div>
         <h2>Design</h2>
-        <p>Can people tell what happened and what to do next? Compare the flow with public research, then check feedback, accessibility, and recovery.</p>
+        <p>Find the moment a label, control, or error message leaves someone guessing. Get a concrete improvement grounded in how people use similar features.</p>
       </div>
       <div>
         <h2>Engineering</h2>
-        <p>Does the result hold up when something fails? Trace the request from the interface to the stored data. Test a normal run, then interrupt it.</p>
+        <p>Trace a frustrating interaction back to its cause. A retry that looks harmless on screen can save the same booking twice.</p>
       </div>
       <div>
         <h2>Product</h2>
-        <p>Which issue matters most to users? See the impact of each verified defect, the evidence behind it, and the questions that still need testing.</p>
+        <p>See which problems block people from finishing and which add an unnecessary step. Use the evidence to decide what to improve first.</p>
       </div>
     </section>
     <section id="evidence" class="example">
       <div class="wrap split">
         <div>
           <p class="label">Example finding</p>
-          <h2>A retry reserves<br>two seats.</h2>
-          <p>The reservation test passes. It covers a second request after a successful confirmation. What happens if the first reservation succeeds and the confirmation gets lost?</p>
+          <h2>One booking.<br>Two reserved seats.</h2>
+          <p>A traveler books a seat. The reservation is saved, but confirmation never arrives. Trying again feels reasonable. In this example, it reserves a second seat.</p>
           <a href="https://github.com/shanemhamilton/feature-audit/tree/main/examples/reservation-retry">Run the example on GitHub</a>
         </div>
         <dl>
-          <div><dt>Expected</dt><dd>Retrying the same request returns the original seat.</dd></div>
-          <div><dt>Observed</dt><dd>The first request saves seat 1. After the timeout, the retry saves seat 2 under the same request ID.</dd></div>
-          <div><dt>Fix criterion</dt><dd>Repeat the timeout and retry. Check that exactly one reservation exists and the caller gets the same seat.</dd></div>
+          <div><dt>Design opportunity</dt><dd>While confirmation is uncertain, show how to check the existing booking before asking the traveler to try again.</dd></div>
+          <div><dt>Verified in the example</dt><dd>The first request saves seat 1. After the timeout, the retry saves seat 2 under the same request ID.</dd></div>
+          <div><dt>How to check the fix</dt><dd>Repeat the timeout and retry. Check that exactly one reservation exists and the caller gets the same seat.</dd></div>
         </dl>
       </div>
     </section>
@@ -56,8 +56,8 @@
       <h2>Run your first audit</h2>
       <p>From your project directory, install the skill for Codex, Claude Code, or Antigravity.</p>
       <pre><code>npx skills add shanemhamilton/feature-audit --skill feature-audit</code></pre>
-      <p>Start a new agent session and give it a specific outcome to check. For example:</p>
-      <blockquote>Audit reservation retries. If confirmation times out, does trying again reserve another seat? Report findings only.</blockquote>
+      <p>Start a new agent session and name the feature. Ask for findings first, then choose which changes to apply.</p>
+      <blockquote>Audit our booking flow. Where could we make the UI clearer or save travelers an unnecessary step? Report findings only.</blockquote>
       <div class="links">
         <a href="https://github.com/shanemhamilton/feature-audit#try-it">Installation guide</a>
         <a href="https://github.com/shanemhamilton/feature-audit/releases/latest/download/feature-audit.zip">Download ZIP</a>
