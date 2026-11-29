@@ -120,9 +120,12 @@ sizes, text scaling, and accessibility checks where applicable. Keep screenshots
 interaction steps/recordings tied to the assessed source. Measure speed; do not equate
 attractive screenshots with usability.
 
-Walk the successful path once from the user's perspective. At the point of greatest
-effort or uncertainty, record the exact action, label, wait, correction, or repeated
-input. For headless features use the caller's equivalent task. Reuse the same trace
+Walk the successful path once from the user's perspective. In the existing coverage
+notes, reconstruct its required actions in order. For each decision, input, or
+handoff, identify what new information or protection it contributes. Check whether
+the system already knows the answer and whether the user could reach the same
+outcome more directly. Use this baseline when ranking changes. Give more weight
+to effort reproduced on the task than to a speculative addition. For headless features use the caller's equivalent task. Reuse the same trace
 and benchmark for this pass. Check whether the apparent friction serves a real
 purpose such as consent, reversibility, accessibility, or preventing a costly mistake.
 
