@@ -40,6 +40,7 @@ Start a new agent session in the project you want to audit. For a first audit in
 
 - **A benchmark for the feature.** Public research and platform guidance establish which pitfalls matter and what a good outcome looks like.
 - **Evidence from the implementation.** The audit traces each important transition, exercises a control and a targeted failure, and checks the state a user or downstream service actually relies on.
+- **Practical improvements.** Even when the task succeeds, the audit looks for unnecessary work or unclear feedback. You get a concrete change and a way to test whether it helps.
 - **A prioritized result.** Each candidate gets an independent check. The report identifies confirmed defects, unresolved questions, and gaps in runtime coverage. With filing enabled, confirmed root causes go into the project's existing Beads tracker.
 
 The coordinator handles direct checks itself, batches related verification, and uses stronger models for questions that need them. A report-only audit can run without Beads. Fixes and logging changes are opt-in.

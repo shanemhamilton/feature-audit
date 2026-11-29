@@ -31,14 +31,15 @@ Evidence: <design/source/runtime references>
 Checks: <rule at risk, ordinary control, targeted challenge, final observable outcome>
 Coverage: <what the current assertions prove and what could fail while they pass>
 Write only: <unique candidate/report destination>
-Return: candidate IDs, completed/gapped coverage, evidence paths, blockers.
+Return: defect candidates and supported improvement opportunities, coverage, evidence paths, blockers.
 Escalate: changed baseline, unavailable tools/authority, or important unowned dependency.
 Do not invent findings or optimize for bug count. Label hypotheses separately.
 ```
 
 For UI workers, add local host/device, session ownership, fixture, source/build,
 viewports, scenarios, screenshot/recording destination, and design intent. Require
-observed rendering and actual interactions on the authorized target.
+observed rendering and actual interactions on the authorized target. Capture friction on the
+successful path, a concrete change, and a way to check its benefit.
 
 ## Independent verifier
 

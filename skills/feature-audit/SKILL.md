@@ -1,12 +1,13 @@
 ---
 name: feature-audit
-description: Audit an existing feature end to end for correctness, reliability, performance, usability, accessibility, and observability. Research common category pitfalls and effective designs to guide checks, size investigation to risk, independently verify findings, and file confirmed defects in Beads. Use for feature-wide audits.
+description: Find concrete UI improvements, reduce unnecessary user effort, and uncover defects in an existing feature end to end. Research common category pitfalls and effective designs to guide checks, size investigation to risk, independently verify findings, and file confirmed defects in Beads. Use for feature-wide audits.
 ---
 
 # Feature Audit
 
-Produce a prioritized backlog of verified defects in one feature. Show what a user
-can accomplish on the assessed source, what fails, and which questions remain open.
+Given a feature name, identify a representative user and task from the product.
+Return a prioritized set of changes that would improve that task. Look for friction
+even when the feature works correctly. Verify defect claims independently.
 
 ## Defaults and scope
 
@@ -119,6 +120,19 @@ sizes, text scaling, and accessibility checks where applicable. Keep screenshots
 interaction steps/recordings tied to the assessed source. Measure speed; do not equate
 attractive screenshots with usability.
 
+Walk the successful path once from the user's perspective. At the point of greatest
+effort or uncertainty, record the exact action, label, wait, correction, or repeated
+input. For headless features use the caller's equivalent task. Reuse the same trace
+and benchmark for this pass. Check whether the apparent friction serves a real
+purpose such as consent, reversibility, accessibility, or preventing a costly mistake.
+
+For each worthwhile opportunity, show the current experience and the smallest specific
+change: proposed wording, an interaction change, a better default, or fewer steps.
+Connect it to the user's goal and attach a before/after check (for example, can a
+keyboard user recover without re-entering a valid field?). Mark the benefit as
+predicted until tested. If only source is available, name the observation still needed.
+If the evidence supports keeping the flow as it is, explain why.
+
 Give each mutable session one operator at a time. Use safe fixtures and redact
 sensitive data before sharing screenshots, logs, or recordings with workers or Beads.
 When the required runtime is unavailable, continue source review and identify the
@@ -127,9 +141,9 @@ and other external effects require task authority.
 
 ## 5. Verify independently and adjudicate
 
-Give each unique candidate to a verifier who did not discover it. Batch candidates
+Give each unique defect candidate to a verifier who did not discover it. Batch candidates
 with shared dependencies or evidence into one fresh assignment where practical. Skip
-verification dispatch when there are no candidates.
+verification dispatch when there are no defect candidates.
 
 Require verifiers to trace the code, inspect safeguards, and attempt to disprove the
 claim. Use focused runtime reproduction/checks when needed. Static confirmation is
@@ -149,8 +163,8 @@ When filing is enabled, the coordinator follows the Beads contract and grouping 
 in [evidence-and-beads.md](references/evidence-and-beads.md). Create or update one
 issue per confirmed root cause and read back the resulting IDs and relationships.
 
-Ground UX defects in observed behavior and established intent. Keep optional polish ideas
-separate and label enhancements if the user wants them captured. Retain unresolved
+Ground UX defects in observed behavior and established intent. Include supported improvement
+opportunities in the report by default. File enhancements only when requested. Retain unresolved
 candidates in the report without presenting them as confirmed bug beads.
 If filing is enabled and Beads is unavailable, prepare complete issue records, mark filing blocked, and report
 the limitation. Do not initialize a replacement tracker or claim prepared records are filed.
@@ -162,7 +176,10 @@ categories, retries, cancellation, and correlation. Reuse logging conventions; a
 hot-path noise, credentials, images, raw OCR, and sensitive user data. Delegate bounded
 changes after capturing the audit baseline.
 
-For `fix`, use the confirmed bead and acceptance check as the implementation contract.
+When the user asks to improve the feature, implement the selected, in-scope change
+and compare the original and revised paths using the same task and conditions. Report
+what changed and which user benefits still require validation. For a bug fix use the
+confirmed finding and acceptance check as the implementation contract.
 Follow the repository's normal independent review, deterministic checks, and authorized
 delivery workflow. Audit verifier counts do not add an implementation review panel.
 Record assessed and changed/reviewed sources separately. Mark affected evidence stale
@@ -174,8 +191,10 @@ Check every mapped area/interaction has a status, every candidate has a disposit
 and every confirmed issue has a bead ID, filing blocker, or report-only disposition. Report actual assignments,
 substitutions, and unreviewed/runtime-blocked areas. Never claim the feature is bug-free.
 
-Lead with the user outcome, highest-impact confirmed defect, and most consequential
-coverage gap. Return scope/source, confirmed issues by severity with bead IDs when filed, runtime evidence,
+Lead with the first change worth making and why. Weigh user impact, strength of
+evidence, and implementation effort where known. Label each item as a verified
+defect or an improvement opportunity. Include the concrete change and how to tell
+whether it helped. If neither is supported, report the outcome and most important gap. Return scope/source, confirmed issues by severity with bead IDs when filed, runtime evidence,
 requested changes/checks, unresolved risks, and artifact paths. Include the main category pitfalls,
 positive criteria, sources, and how the feature performed against them. Retain necessary evidence
 in the project's durable store; temporary screenshots alone are insufficient as the only
