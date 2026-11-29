@@ -16,9 +16,9 @@ Make the feature a person would want to use. Show where they enter, what draws t
 
 ## Find what the best examples do
 
-Inspect a strong example of the same user decision in a real product or published design-system pattern. Start with the product's own successful pattern when it fits. For an unfamiliar category, research an external example, preferably first-party documentation with screens or a firsthand case study. The [research and precedents](references/design-research.md) give starting points and examples of how to make the comparison.
+Use the product's own pattern as a baseline. Before choosing a direction, compare it with a strong external example of the same decision in a real product or published design system. You can reuse an existing comparison if its cited evidence still fits. When the category is novel, look for an analogous decision across categories. Explain why the example earns its place, such as observed user research or an inspectable interaction that solves the same problem. The [research and precedents](references/design-research.md) give starting points and examples of how to make the comparison.
 
-Record what the example actually shows, the problem the interaction solves, what differs in this product, and one choice it changes. Link the exact screen, flow, or source. A familiar logo or gallery thumbnail is weak evidence for how an interaction works. If comparable evidence is unavailable, identify the gap and treat the borrowed idea as a hypothesis.
+Link the exact screen, flow, or source. Record what it demonstrates, what differs here, and which design choice that informs. Before drawing, turn one lesson into an observable check for this feature. For instance, GOV.UK lets people correct one answer without repeating unrelated steps. In a booking redesign, try changing the pickup time and check that the other trip details survive. A familiar logo or gallery thumbnail is weak evidence for how an interaction works. If comparable evidence is unavailable, identify the gap and treat the borrowed idea as a hypothesis.
 
 ## Choose and show a direction
 
@@ -42,8 +42,8 @@ Walk the proposed design from entry to a recognizable outcome with realistic dat
 
 Use one of these conclusions for the **specific design decision**.
 
-- **Ready for implementation** when the artifact demonstrates the core task and critical variation at the fidelity the decision requires, including an operable design for the intended audience. Name the decision that is ready, such as toolbar placement. Carry untested runtime behavior and questions for users forward with a clear acceptance scenario.
+- **Ready for implementation** when the core task, critical variation, and check drawn from the sourced benchmark pass at the fidelity the decision requires, including an operable design for the intended audience. Point to the evidence in the artifact. Name the decision that is ready, such as toolbar placement. Carry untested runtime behavior and questions for users forward with a clear acceptance scenario.
 - **Revise** when the artifact reveals a consequential problem. Identify who gets stuck, where, and what must change. Visual polish cannot compensate for an ambiguous commitment or inaccessible primary action.
-- **Evidence needed** when essential behavior, visual treatment, or product constraints cannot be judged from the available material. Name the smallest missing observation. A still can establish visual priority. Keyboard operation needs an interaction check, and a claim about what people understand needs evidence from people.
+- **Evidence needed** when a relevant sourced benchmark is missing or the available material cannot establish essential behavior, visual treatment, or product constraints. Name the smallest missing observation. A still can establish visual priority. Keyboard operation needs an interaction check, and a claim about what people understand needs evidence from people.
 
 For an early exploration, state what the concept settles and what needs a prototype. Keep a narrow decision brief. Present the chosen design or annotated artifact first, followed by the decisive tradeoff, the checks actually run and their outcomes, and the remaining validation. End with an observable acceptance scenario that an implementer or a later feature-audit can reuse. Do not turn the conclusion into a numeric score, an organizational sign-off, or a claim of measured usability.
