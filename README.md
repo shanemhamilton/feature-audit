@@ -36,6 +36,16 @@ Start a new agent session in the project you want to audit. For a first audit in
 
 [Try the runnable reservation example](examples/reservation-retry/) to see a passing test miss a duplicate booking.
 
+## Design a feature before implementation
+
+Use the companion [Feature Design skill](skills/feature-design/SKILL.md) to choose a direction, inspect a prototype, and decide whether the design is ready to build. Install it separately with the skills CLI.
+
+```sh
+npx skills add shanemhamilton/feature-audit --skill feature-design
+```
+
+> Use $feature-design to redesign reservation changes. Show how someone checks the new time, corrects a mistake, and knows which reservation is confirmed.
+
 ## What you get
 
 - **A benchmark for the feature.** Public research and platform guidance establish which pitfalls matter and what a good outcome looks like.

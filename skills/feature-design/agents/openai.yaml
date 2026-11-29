@@ -1,0 +1,4 @@
+interface:
+  display_name: "Feature Design"
+  short_description: "Design and test a feature before implementation"
+  default_prompt: "Use $feature-design to design this feature and show how the proposed experience holds up on its hardest task."
