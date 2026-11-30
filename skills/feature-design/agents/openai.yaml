@@ -1,4 +1,4 @@
 interface:
   display_name: "Feature Design"
-  short_description: "Design and test a feature before implementation"
-  default_prompt: "Use $feature-design to design this feature and show how the proposed experience holds up on its hardest task."
+  short_description: "Dig into a feature's UX to stabilize, polish, or overhaul it"
+  default_prompt: "Use $feature-design to dig through this feature's UX, root out usability and craft issues, stabilize design foundations, and deliver a verified polish or overhaul direction."
