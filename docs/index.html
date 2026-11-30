@@ -4,65 +4,145 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Point Feature Audit at any feature to root out hidden defects, stabilize the baseline first, and then improve clarity, reliability, and speed.">
+  <meta name="description" content="Point Feature Audit at any feature to root out hidden defects, stabilize the baseline first, and then improve user effort, reliability, and speed.">
   <title>Feature Audit · Dig deep, stabilize first, then improve</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="wrap">
-    <a class="brand" href="#top">Feature Audit</a>
+    <a class="brand" href="#top">Feature Audit <span class="badge">v2.0</span></a>
     <nav aria-label="Main navigation">
+      <a href="#method">Method</a>
+      <a href="#depth">Depth</a>
       <a href="#evidence">Example</a>
+      <a href="#install">Install</a>
       <a href="https://github.com/shanemhamilton/feature-audit">GitHub</a>
     </nav>
   </header>
   <main id="main">
     <section class="wrap intro" aria-labelledby="headline">
-      <h1 id="headline">Stabilize any feature.<br>Then make it great.</h1>
-      <p class="lead">Point Feature Audit at a UI flow, API, or pipeline. It maps hidden seams and test gaps, verifies real defects to stabilize first, and then surfaces concrete UX, reliability, and speed improvements.</p>
-      <a class="button" href="#install">Install the skill</a>
-    </section>
-    <section class="wrap perspectives" id="method" aria-label="How the audit works">
-      <div>
-        <h2>Discover &amp; verify</h2>
-        <p>Map every entry point, cross-boundary seam, and double-mock test gap. Benchmark against public UX and engineering standards, then try to disprove every candidate independently.</p>
-      </div>
-      <div>
-        <h2>Stabilize first</h2>
-        <p>Fix verified root causes in safety-first waves, close blind spots, promote audit fixtures into permanent regression guards, and re-walk unmasked downstream states.</p>
-      </div>
-      <div>
-        <h2>Improve second</h2>
-        <p>Once the baseline holds, cut unnecessary effort, add in-place recovery, trim measured latency, and hand structural redesigns to Feature Design with verified evidence.</p>
+      <p class="label">v2.0 · Skill for Codex, Claude Code &amp; Antigravity</p>
+      <h1 id="headline">Stabilize any feature. <br>Then make it great.</h1>
+      <p class="lead">Point Feature Audit at a UI flow, full-stack journey, API, async pipeline, or CLI. It maps hidden seams and double-mock test gaps, verifies real defects to stabilize the baseline first, and then improves effort, recovery, speed, and simplicity.</p>
+      <div class="actions">
+        <a class="button" href="#install">Install the skill</a>
+        <a class="link-quiet" href="#evidence">Try the runnable example</a>
       </div>
     </section>
+
+    <section class="wrap perspectives" id="method" aria-label="Three-stage audit workflow">
+      <div>
+        <h2>1. Map &amp; verify</h2>
+        <p>Trace all six feature surfaces—entry points, state invariants, cross-boundary seams, flag/actor combinations, double-mock test chasms, and read-only live drift. Benchmark against public UX and engineering standards, then try to disprove every candidate independently.</p>
+      </div>
+      <div>
+        <h2>2. Stabilize first</h2>
+        <p>Order root-cause fixes into Wave 0 (safety, privacy, core breakages, blind spots) and Wave 1 (contracts, races, recovery, accessibility). Close observability gaps without leaking PII, promote L3/L4 probes into permanent regression tests, and re-walk unmasked downstream paths.</p>
+      </div>
+      <div>
+        <h2>3. Improve second</h2>
+        <p>Once the baseline holds, cut unnecessary steps while preserving safety and consent friction, add stateful in-place recovery, trim measured latency, simplify dead paths, and hand structural redesigns to Feature Design with verified evidence.</p>
+      </div>
+    </section>
+
+    <section class="wrap depth" id="depth" aria-labelledby="depth-heading">
+      <div class="section-head">
+        <p class="label">Engineered for depth</p>
+        <h2 id="depth-heading">Eight lenses. Five evidence levels.</h2>
+      </div>
+      <div class="depth-grid">
+        <div>
+          <h3>8 adversarial lenses</h3>
+          <p class="muted">Applied selectively to UI apps, full-stack flows, backend APIs, async workers/pipelines, and CLIs/SDKs.</p>
+          <ul class="list-grid">
+            <li><strong>Correctness &amp; state:</strong> races, out-of-order async completion, cancellation, duplicates, boundaries.</li>
+            <li><strong>Contracts &amp; seams:</strong> wire schema drift, omitted fields, client/server deadline mismatches.</li>
+            <li><strong>Reliability &amp; recovery:</strong> mid-write failures, retries, offline/flaky networks, permission denials.</li>
+            <li><strong>Data &amp; caching:</strong> cache-key mismatches, stale invalidation, sentinel pollution, legacy reads.</li>
+            <li><strong>Security &amp; privacy:</strong> IDOR, consent bypass, client-only gates, storage races, PII leaks.</li>
+            <li><strong>Measured performance:</strong> payload bloat, redundant fetches, frame stalls backed by timings.</li>
+            <li><strong>Observability &amp; metrics:</strong> silent errors, missing stage context, inaccurate guardrail cohorts.</li>
+            <li><strong>UX &amp; accessibility:</strong> misleading labels, lost retry context, keyboard traps, text scaling.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>L0–L4 evidence ladder</h3>
+          <p class="muted">Mocks never prove integration. Audits demand cross-boundary proof whenever live runtime is unavailable.</p>
+          <dl class="ladder">
+            <div><dt>L0 · Hypothesis</dt><dd>Plausible risk only. Never filed as a confirmed bug.</dd></div>
+            <div><dt>L1 · Complete static trace</dt><dd>Full entry-to-effect source proof across callers and guards.</dd></div>
+            <div><dt>L2 · Mocked unit control</dt><dd>Single-layer check with explicitly declared test doubles.</dd></div>
+            <div><dt>L3 · Cross-boundary seam fixture</dt><dd>Real producer output fed to unmodified consumer code or DB emulator.</dd></div>
+            <div><dt>L4 · Live target runtime</dt><dd>Real browser, queued simulator/device, staging stack, or read-only live check.</dd></div>
+          </dl>
+          <p class="modes-note"><strong>Modes:</strong> <code>audit</code> (read-only), <code>track</code> (auto-detected atomic issues), <code>stabilize</code>, <code>improve</code>, and <code>harden</code> (stabilize to gate, then improve).</p>
+        </div>
+      </div>
+    </section>
+
     <section id="evidence" class="example">
       <div class="wrap split">
         <div>
           <p class="label">Example finding</p>
           <h2>One booking.<br>Two reserved seats.</h2>
-          <p>A traveler books a seat. The reservation is saved, but confirmation never arrives. Trying again feels reasonable. In this example, it reserves a second seat.</p>
+          <p>A traveler books a seat. The reservation is saved, but confirmation never arrives. Trying again feels reasonable. In this example, a passing unit test misses the seam and a retry reserves a second seat.</p>
           <a href="https://github.com/shanemhamilton/feature-audit/tree/main/examples/reservation-retry">Run the example on GitHub</a>
         </div>
         <dl>
-          <div><dt>Verified defect (Stabilize)</dt><dd>The first request saves seat 1. After the timeout, the retry saves seat 2 under the same request ID — passing mocked unit tests.</dd></div>
-          <div><dt>Permanent guard</dt><dd>Promote the lost-acknowledgement replay into the test suite so the idempotency contract holds across refactors.</dd></div>
-          <div><dt>Design improvement</dt><dd>While confirmation is uncertain, show how to check the existing booking before asking the traveler to try again.</dd></div>
+          <div><dt>Verified defect (L3 replay · Stabilize)</dt><dd>The first request saves seat 1 before timing out. On retry with the same request ID, the server saves seat 2.</dd></div>
+          <div><dt>Permanent regression guard</dt><dd>Promote the lost-acknowledgement replay into the test suite so idempotency holds across future refactors.</dd></div>
+          <div><dt>Recovery improvement (Improve)</dt><dd>While confirmation is uncertain, show how to check the existing reservation before asking the traveler to retry.</dd></div>
         </dl>
       </div>
     </section>
+
+    <section class="wrap companion" id="design" aria-labelledby="design-heading">
+      <div class="split">
+        <div>
+          <p class="label">Companion skill</p>
+          <h2 id="design-heading">Pair stabilization with Feature Design.</h2>
+          <p>Feature Audit executes tactical, reversible improvements directly—clearer copy, better defaults, preserved retry state, fewer steps, measured speedups, and dead-code cleanup. When evidence reveals a structural UX problem, hand its Design Handoff Packet to Feature Design to excavate the UX surface, stabilize design foundations, and choose Polish vs. Overhaul (or design greenfield flows).</p>
+          <div class="links">
+            <a href="https://github.com/shanemhamilton/feature-audit/blob/main/skills/feature-design/SKILL.md">Read Feature Design workflow</a>
+          </div>
+        </div>
+        <div>
+          <pre><code>npx skills add shanemhamilton/feature-audit --skill feature-design</code></pre>
+          <p class="muted">Separates UX excavation, prototypes, and per-decision readiness verdicts from upstream engineering audits—and routes upstream functional blockers back to Feature Audit.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="install" class="wrap install">
-      <h2>Run your first audit</h2>
-      <p>From your project directory, install the skill for Codex, Claude Code, or Antigravity.</p>
+      <h2>Install and upgrade</h2>
+      <p>Install Feature Audit for Codex, Claude Code, and Antigravity from your project directory or user home:</p>
       <pre><code>npx skills add shanemhamilton/feature-audit --skill feature-audit</code></pre>
-      <p>Start a new agent session and name the feature. Ask for a read-only audit first, or run stabilize-and-improve directly.</p>
-      <blockquote>Audit our booking flow. Root out reliability and contract defects first, then show where we can make recovery clearer or save travelers a step. Report findings only.</blockquote>
+      <p>Already installed? From the extracted <code>feature-audit</code> ZIP directory (or run <code>python3 skills/feature-audit/scripts/install.py</code> from a cloned repository root), diff and upgrade user-level installs safely with an atomic staged swap:</p>
+      <pre><code>python3 scripts/install.py --diff
+python3 scripts/install.py --dry-run --update
+python3 scripts/install.py --apply --update</code></pre>
+      <p>Start a new agent session and name the feature. Run a read-only audit first or execute the full stabilize-and-improve loop:</p>
+      <div class="prompts">
+        <blockquote><strong>Audit only:</strong> Use $feature-audit on our booking flow. Map seams and double-mock gaps, verify defects to stabilize first, and list UX and recovery improvements. Report findings only.</blockquote>
+        <blockquote><strong>Stabilize &amp; improve (harden):</strong> Use $feature-audit on checkout retries in harden mode. Fix confirmed defects with permanent regression tests first, then reduce user friction on recovery.</blockquote>
+      </div>
       <div class="links">
-        <a href="https://github.com/shanemhamilton/feature-audit#try-it">Installation guide</a>
-        <a href="https://github.com/shanemhamilton/feature-audit/releases/latest/download/feature-audit.zip">Download ZIP</a>
+        <a href="https://github.com/shanemhamilton/feature-audit/blob/main/skills/feature-audit/references/installation.md">Installation guide</a>
+        <a href="https://github.com/shanemhamilton/feature-audit/releases/latest/download/feature-audit.zip">Download v2.0.0 ZIP</a>
+        <a href="https://github.com/shanemhamilton/feature-audit/blob/main/CHANGELOG.md">Changelog</a>
+        <a href="https://github.com/shanemhamilton/feature-audit/releases">Releases</a>
       </div>
     </section>
   </main>
+  <footer class="wrap">
+    <p>Feature Audit v2.0.0</p>
+    <div class="links">
+      <a href="https://github.com/shanemhamilton/feature-audit/blob/main/skills/feature-audit/SKILL.md">SKILL.md</a>
+      <a href="https://github.com/shanemhamilton/feature-audit/blob/main/skills/feature-design/SKILL.md">Feature Design</a>
+      <a href="https://github.com/shanemhamilton/feature-audit">GitHub</a>
+      <a href="https://github.com/shanemhamilton/feature-audit/releases">Releases</a>
+    </div>
+  </footer>
 </body>
 </html>

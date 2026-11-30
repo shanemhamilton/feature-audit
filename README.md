@@ -14,7 +14,7 @@ npx skills add shanemhamilton/feature-audit --skill feature-audit
 
 You can also [download the skill ZIP](https://github.com/shanemhamilton/feature-audit/releases/latest/download/feature-audit.zip). Extract it, open the extracted `feature-audit` directory, and run `python3 scripts/install.py --dry-run` to preview the destinations. Use `--apply` to install, `--diff` to inspect changes, and `--apply --update` to upgrade an existing install safely.
 
-### Install from a clone
+### Install or upgrade from a clone
 
 Clone the repository and preview where the Python 3 installer would put the skill.
 
@@ -30,6 +30,14 @@ To install for Codex, run the following command. Use `--harness claude` or `--ha
 python3 skills/feature-audit/scripts/install.py --apply --harness codex
 ```
 
+To check and safely upgrade existing user-level installs:
+
+```sh
+python3 skills/feature-audit/scripts/install.py --diff
+python3 skills/feature-audit/scripts/install.py --dry-run --update
+python3 skills/feature-audit/scripts/install.py --apply --update
+```
+
 Start a new agent session in the project you want to audit. For a first audit in Codex, try this prompt.
 
 > Use $feature-audit on reservation retries. Check what happens if the first reservation succeeds but the user never sees confirmation. Report findings only.
@@ -40,9 +48,19 @@ Or run the full stabilization and improvement loop:
 
 [Try the runnable reservation example](examples/reservation-retry/) to see a passing test miss a duplicate booking.
 
+## Modes
+
+| Mode | Purpose | Code / tracker writes |
+|---|---|---|
+| `audit` | Full cartography, dual benchmark, independent verification, and Stabilize -> Improve roadmap | Read-only |
+| `track` | Auto-enabled when `.beads/` exists (unless report-only is requested); files atomic confirmed defects | Tracker writes only |
+| `stabilize` | Fixes Wave 0/1 defects, closes observability blind spots, promotes `L3`/`L4` regression tests, re-walks unmasked paths | Source + tests + tracker |
+| `improve` | Applies tactical improvements on a stable baseline with before/after delta proof (or hands off to `feature-design`) | Source + tests |
+| `harden` | Runs `audit` -> `stabilize` to exit gate -> `improve` end to end | Source + tests + tracker |
+
 ## Design a feature before implementation
 
-Use the companion [Feature Design skill](skills/feature-design/SKILL.md) to choose a direction, inspect a prototype, and decide whether a structural redesign is ready to build. Feature Audit hands off structural flow or visual forks to Feature Design with verified audit evidence and an observable acceptance bar. Install it separately with the skills CLI.
+Use the companion [Feature Design skill](skills/feature-design/SKILL.md) to excavate an existing feature's UX surface (or design a greenfield flow), stabilize design foundations, choose Polish vs. Overhaul, inspect prototypes, and verify per-decision readiness. Feature Audit hands off structural flow or visual forks to Feature Design via a Design Handoff Packet, and Feature Design routes any newly uncovered upstream stability blockers back to Feature Audit. Install it separately with the skills CLI.
 
 ```sh
 npx skills add shanemhamilton/feature-audit --skill feature-design
@@ -52,10 +70,11 @@ npx skills add shanemhamilton/feature-audit --skill feature-design
 
 ## What you get
 
-- **Full-feature cartography & dual benchmarks.** Maps every entry point, cross-boundary seam, flag/actor combination, and double-mock test chasm alongside public UX and engineering criteria.
-- **L0–L4 verified evidence.** Demands paired cross-boundary contract/replay fixtures (`L3`) or live runtime checks (`L4`), with independent verification trying to disprove every defect candidate.
+- **Full-feature cartography & dual benchmarks.** Maps all six surfaces (entry points, state invariants, cross-boundary seams, flag/actor matrix, double-mock test chasms, read-only live drift) alongside public UX and engineering criteria.
+- **8 adversarial attack lenses.** Probes correctness/state, contracts/seams, reliability/recovery, data/caching, security/privacy, measured performance, observability/truthful metrics, and UX/accessibility across UI, full-stack, API, async, and CLI features.
+- **L0–L4 verified evidence.** Separates hypotheses (`L0`), static traces (`L1`), and mocked unit controls (`L2`) from cross-boundary contract/replay fixtures (`L3`) and live runtime checks (`L4`), with fresh independent verification attempting to disprove every candidate.
 - **Stabilize first.** Orders confirmed root-cause fixes into Wave 0/Wave 1, closes observability blind spots, promotes audit probes into permanent regression tests, and runs an unmasking re-walk.
 - **Improve second.** Cuts unnecessary user/caller effort, strengthens error recovery, trims measured latency, simplifies dead paths, and emits `feature-design` handoff packets for structural redesigns.
-- **Atomic tracking.** Auto-detects `.beads/` to file atomic root-cause beads with phase and acceptance-boundary metadata (or emits ready-to-file issue records when no tracker is present).
+- **Atomic tracking.** Auto-detects `.beads/` to file atomic root-cause beads with phase and boundary labels (or emits ready-to-file issue records when no tracker is present).
 
-[Installation and updates](skills/feature-audit/references/installation.md) · [Model routing](skills/feature-audit/references/harness-profiles.md) · [Probe catalog](skills/feature-audit/references/probe-catalog.md) · [Stabilize and improve](skills/feature-audit/references/stabilize-and-improve.md) · [Evidence and filing](skills/feature-audit/references/evidence-and-beads.md)
+[Installation and updates](skills/feature-audit/references/installation.md) · [Model routing](skills/feature-audit/references/harness-profiles.md) · [Probe catalog](skills/feature-audit/references/probe-catalog.md) · [Stabilize and improve](skills/feature-audit/references/stabilize-and-improve.md) · [Evidence and filing](skills/feature-audit/references/evidence-and-beads.md) · [Changelog](CHANGELOG.md) · [Releases](https://github.com/shanemhamilton/feature-audit/releases)
