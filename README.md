@@ -60,7 +60,7 @@ Or run the full stabilization and improvement loop:
 
 ## Design a feature before implementation
 
-Use the companion [Feature Design skill](skills/feature-design/SKILL.md) to choose a direction, inspect a prototype, and decide whether a structural redesign is ready to build. Feature Audit hands off structural flow or visual forks to Feature Design with verified audit evidence and an observable acceptance bar. Install it separately with the skills CLI.
+Use the companion [Feature Design skill](skills/feature-design/SKILL.md) to excavate an existing feature's UX surface (or design a greenfield flow), stabilize design foundations, choose Polish vs. Overhaul, inspect prototypes, and verify per-decision readiness. Feature Audit hands off structural flow or visual forks to Feature Design via a Design Handoff Packet, and Feature Design routes any newly uncovered upstream stability blockers back to Feature Audit. Install it separately with the skills CLI.
 
 ```sh
 npx skills add shanemhamilton/feature-audit --skill feature-design
