@@ -57,6 +57,13 @@ def print_diff_lines(added, removed, modified):
         print(f"  ~ {path}")
 
 
+def remove_path(path):
+    if path.is_symlink() or (path.exists() and not path.is_dir()):
+        path.unlink()
+    elif path.exists():
+        shutil.rmtree(path)
+
+
 def install_new(source, destination, expected):
     destination.parent.mkdir(parents=True, exist_ok=True)
     # copytree creates exclusively; a competing installer cannot be overwritten.
@@ -72,31 +79,40 @@ def install_new(source, destination, expected):
             if manifest(destination) != expected:
                 raise ValueError("Installed copy did not match the source")
         except Exception:
-            shutil.rmtree(destination)
+            remove_path(destination)
             raise
 
 
 def atomic_update(source, destination, expected):
-    with tempfile.TemporaryDirectory(prefix=".feature-audit-", dir=destination.parent) as staging:
-        staging_dir = Path(staging)
-        copy = staging_dir / source.name
-        backup = staging_dir / f"{source.name}.backup"
-        shutil.copytree(source, copy)
-        if manifest(copy) != expected:
-            raise ValueError("Staged copy did not match the source")
-        destination.rename(backup)
-        try:
-            copy.rename(destination)
-            if manifest(destination) != expected:
-                raise ValueError("Updated copy did not match the source")
-        except Exception:
-            if destination.is_symlink():
-                destination.unlink()
-            elif destination.exists():
-                shutil.rmtree(destination)
-            if backup.exists():
-                backup.rename(destination)
-            raise
+    backup_parent = Path(
+        tempfile.mkdtemp(prefix=f".{source.name}-backup-", dir=destination.parent)
+    )
+    backup = backup_parent / source.name
+    try:
+        with tempfile.TemporaryDirectory(prefix=".feature-audit-", dir=destination.parent) as staging:
+            copy = Path(staging) / source.name
+            shutil.copytree(source, copy)
+            if manifest(copy) != expected:
+                raise ValueError("Staged copy did not match the source")
+            destination.rename(backup)
+            try:
+                copy.rename(destination)
+                if manifest(destination) != expected:
+                    raise ValueError("Updated copy did not match the source")
+            except Exception as err:
+                try:
+                    remove_path(destination)
+                    if backup.exists():
+                        backup.rename(destination)
+                except Exception as rollback_err:
+                    raise OSError(
+                        f"{err}; rollback failed, backup preserved at {backup}: {rollback_err}"
+                    ) from err
+                raise
+            shutil.rmtree(backup_parent)
+    finally:
+        if not backup.exists() and backup_parent.exists():
+            shutil.rmtree(backup_parent)
 
 
 def main():
