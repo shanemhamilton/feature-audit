@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Point Feature Audit at a feature to find clearer UI, smoother user journeys, and fixes your team can verify.">
-  <title>Feature Audit · Design, engineering, and product review</title>
+  <meta name="description" content="Point Feature Audit at any feature to root out hidden defects, stabilize the baseline first, and then improve clarity, reliability, and speed.">
+  <title>Feature Audit · Dig deep, stabilize first, then improve</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body id="top">
@@ -19,22 +19,22 @@
   </header>
   <main id="main">
     <section class="wrap intro" aria-labelledby="headline">
-      <h1 id="headline">Make any feature<br> easier to use.</h1>
-      <p class="lead">Point Feature Audit at a feature you want to improve. It shows you where people can get stuck, which UI changes would help, and what to fix first.</p>
+      <h1 id="headline">Stabilize any feature.<br>Then make it great.</h1>
+      <p class="lead">Point Feature Audit at a UI flow, API, or pipeline. It maps hidden seams and test gaps, verifies real defects to stabilize first, and then surfaces concrete UX, reliability, and speed improvements.</p>
       <a class="button" href="#install">Install the skill</a>
     </section>
-    <section class="wrap perspectives" id="method" aria-label="What the audit covers">
+    <section class="wrap perspectives" id="method" aria-label="How the audit works">
       <div>
-        <h2>Design</h2>
-        <p>Find the moment a label, control, or error message leaves someone guessing. Get a concrete improvement grounded in how people use similar features.</p>
+        <h2>Discover &amp; verify</h2>
+        <p>Map every entry point, cross-boundary seam, and double-mock test gap. Benchmark against public UX and engineering standards, then try to disprove every candidate independently.</p>
       </div>
       <div>
-        <h2>Engineering</h2>
-        <p>Trace a frustrating interaction back to its cause. A retry that looks harmless on screen can save the same booking twice.</p>
+        <h2>Stabilize first</h2>
+        <p>Fix verified root causes in safety-first waves, close blind spots, promote audit fixtures into permanent regression guards, and re-walk unmasked downstream states.</p>
       </div>
       <div>
-        <h2>Product</h2>
-        <p>See which problems block people from finishing and which add an unnecessary step. Use the evidence to decide what to improve first.</p>
+        <h2>Improve second</h2>
+        <p>Once the baseline holds, cut unnecessary effort, add in-place recovery, trim measured latency, and hand structural redesigns to Feature Design with verified evidence.</p>
       </div>
     </section>
     <section id="evidence" class="example">
@@ -46,9 +46,9 @@
           <a href="https://github.com/shanemhamilton/feature-audit/tree/main/examples/reservation-retry">Run the example on GitHub</a>
         </div>
         <dl>
-          <div><dt>Design opportunity</dt><dd>While confirmation is uncertain, show how to check the existing booking before asking the traveler to try again.</dd></div>
-          <div><dt>Verified in the example</dt><dd>The first request saves seat 1. After the timeout, the retry saves seat 2 under the same request ID.</dd></div>
-          <div><dt>How to check the fix</dt><dd>Repeat the timeout and retry. Check that exactly one reservation exists and the caller gets the same seat.</dd></div>
+          <div><dt>Verified defect (Stabilize)</dt><dd>The first request saves seat 1. After the timeout, the retry saves seat 2 under the same request ID — passing mocked unit tests.</dd></div>
+          <div><dt>Permanent guard</dt><dd>Promote the lost-acknowledgement replay into the test suite so the idempotency contract holds across refactors.</dd></div>
+          <div><dt>Design improvement</dt><dd>While confirmation is uncertain, show how to check the existing booking before asking the traveler to try again.</dd></div>
         </dl>
       </div>
     </section>
@@ -56,8 +56,8 @@
       <h2>Run your first audit</h2>
       <p>From your project directory, install the skill for Codex, Claude Code, or Antigravity.</p>
       <pre><code>npx skills add shanemhamilton/feature-audit --skill feature-audit</code></pre>
-      <p>Start a new agent session and name the feature. Ask for findings first, then choose which changes to apply.</p>
-      <blockquote>Audit our booking flow. Where could we make the UI clearer or save travelers an unnecessary step? Report findings only.</blockquote>
+      <p>Start a new agent session and name the feature. Ask for a read-only audit first, or run stabilize-and-improve directly.</p>
+      <blockquote>Audit our booking flow. Root out reliability and contract defects first, then show where we can make recovery clearer or save travelers a step. Report findings only.</blockquote>
       <div class="links">
         <a href="https://github.com/shanemhamilton/feature-audit#try-it">Installation guide</a>
         <a href="https://github.com/shanemhamilton/feature-audit/releases/latest/download/feature-audit.zip">Download ZIP</a>

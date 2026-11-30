@@ -1,204 +1,99 @@
 ---
 name: feature-audit
-description: Find concrete UI improvements, reduce unnecessary user effort, and uncover defects in an existing feature end to end. Research common category pitfalls and effective designs to guide checks, size investigation to risk, independently verify findings, and file confirmed defects in Beads. Use for feature-wide audits.
+description: Dig into any existing feature end to end to root out defects, stabilize the baseline, and then improve user experience, reliability, performance, and simplicity. Maps real boundaries and test gaps, benchmarks against public standards, independently verifies findings, and delivers a stabilization-first roadmap or applies requested changes.
 ---
 
 # Feature Audit
 
-Given a feature name, identify a representative user and task from the product.
-Return a prioritized set of changes that would improve that task. Look for friction
-even when the feature works correctly. Verify defect claims independently.
+Point this skill at any existing feature (UI app, full-stack flow, API/service, async worker/pipeline, or CLI/SDK). Work in four stages: **Map & Benchmark -> Probe & Independently Verify -> Stabilize First -> Improve Second**. Never treat mocked unit tests, stale local checkouts, or attractive screenshots as proof that a feature works.
 
-## Defaults and scope
+## Defaults, modes, and references
 
-- The coordinator leads by default. Size each wave from distinct questions, risk and
-  available capacity. For a narrow feature, inspect and run checks directly, then
-  send any candidates to one fresh verifier. A clean, well-covered run can use zero
-  subagents. Honor explicit staffing requests and report any capacity limits.
-- File independently confirmed defects in Beads by default. A report-only request
-  disables tracker writes. Logging changes and other fixes each require a request.
-- Use the configured subscription routes and the project's device placement rules.
-  Prefer local interaction where permitted. Release requirements apply separately.
+- **Modes:**
+  - `audit`: full discovery, independent verification, and a prioritized Stabilize-then-Improve roadmap (read-only).
+  - `track` (alias `file-beads`): auto-enabled when a repository tracker such as `.beads/` exists and report-only was not requested; files atomic confirmed defects. Without a supported tracker, emits ready-to-file issue records without initializing a replacement tracker.
+  - `stabilize` (opt-in; aliases `fix`, `improve-logging`): fix confirmed stability/safety/contract defects, close observability blind spots, promote audit fixtures into permanent regression guards, and re-walk newly unmasked paths until the Stabilization Exit Gate passes.
+  - `improve` (opt-in): verify or establish a stable baseline, then implement tactical improvements with before/after task delta proof, or emit a Design Handoff Packet to `feature-design` for structural forks.
+  - `harden` / `stabilize-and-improve` (opt-in): execute `audit` -> `stabilize` to gate -> `improve`.
+- **Risk-sized staffing:** The coordinator leads by default. A narrow, well-covered feature can run with zero subagents, dispatching only a fresh verifier if defect candidates arise. Honor explicit staffing requests and capacity limits.
 
-Read [harness-profiles.md](references/harness-profiles.md) during setup,
-[worker-packets.md](references/worker-packets.md) before delegation, and
-[evidence-and-beads.md](references/evidence-and-beads.md) before verification and filing.
-Read [installation.md](references/installation.md) only for installation or updates.
+Load reference files only when needed:
+- Setup and staffing: [harness-profiles.md](references/harness-profiles.md)
+- Delegation and artifact templates: [worker-packets.md](references/worker-packets.md)
+- Dual category benchmarks: [category-research.md](references/category-research.md)
+- Cartography, 8-lens probes, and feature-type profiles: [probe-catalog.md](references/probe-catalog.md)
+- Evidence ladder, verification, and atomic tracking: [evidence-and-beads.md](references/evidence-and-beads.md)
+- Stabilization gate, regression promotion, and 4-pillar improvement engine: [stabilize-and-improve.md](references/stabilize-and-improve.md)
+- Install or update this skill only: [installation.md](references/installation.md)
 
-## 1. Establish the run
+## 1. Establish the run and pin an immutable baseline
 
-1. Identify the feature, repository, instructions, and modes: `audit`, `file-beads`
-   (default on), `improve-logging` (default off), or `fix` (default off). Infer routine
-   choices; clarify only consequential missing scope.
-2. Record the commit and dirty state. Preserve uncommitted work; identify an immutable
-   snapshot when modified files are in scope. Do not claim HEAD describes dirty files.
-   Keep the assessed baseline stable.
-3. Resolve the tools, routes, device placement, and tracker workspace needed for this
-   run. Inspect additional capabilities when a planned assignment requires them.
-4. Create a small run directory in the project's existing temporary/artifact convention
-   or writable scratch. Use `run.md`, `coverage.md`, `candidates/`, `verdicts/`,
-   `evidence/`, and `beads.md`. Plan durable storage before linking evidence from beads.
-5. Name the actor, user goal, and observable completion condition. Pin each
-   participating repo or build as needed. Start with existing tests, design decisions,
-   and relevant past issues. Record which behaviors their evidence actually covers.
+1. **Scope and modes:** Identify the feature, participating repositories/submodules, feature type, active modes, tracker workspace, host/device placement, and whether read-only live/telemetry access is authorized. Infer routine choices; clarify only consequential missing scope.
+2. **Pin an immutable baseline:** Preserve uncommitted local work untouched. When the shared checkout is dirty or behind `origin/<default>`, audit against a clean detached worktree or `git archive` snapshot of `origin/<default>` (plus paired submodule SHAs), unless explicitly asked to audit uncommitted WIP (record exact patch/snapshot identity). Never claim a stale local `HEAD` describes `main`.
+3. **Feature archaeology:** Before deep probing, inspect `origin/<default>` deltas, open PRs, recent regressions, and relevant open/closed issues so the run does not file already-fixed or already-tracked bugs.
+4. **Initialize run state:** Create a compact run directory in the project's temporary/artifact convention or writable scratch containing `run.md`, `coverage.md`, `candidates/`, `verdicts/`, `evidence/`, and `beads.md` (or `tracker.md`). The coordinator owns run state and tracker writes; workers write only to their assigned files and return at most 10 lines.
 
-Keep `run.md` concise: source, scope, modes, model routes, assignment counts, concurrency,
-execution host/device, phase, blockers, and artifact paths. The coordinator owns run
-state and Beads writes; workers own separate report files. Do not copy long worker
-reports into the coordinator's context.
+## 2. Map the feature and build a dual benchmark
 
-## 2. Map and allocate
+1. **Feature Cartography:** Trace the full feature end to end using [probe-catalog.md](references/probe-catalog.md):
+   - All entry points (UI, deep links, shortcuts/intents, APIs, webhooks, cron/background jobs, legacy and v2 routes).
+   - State transitions, invariants, and where final outcomes are consumed or persisted.
+   - Cross-boundary seams (DTO/wire serialization, timeout/deadline/retry alignment, cache writer/reader/invalidator, auth rules).
+   - Config, feature-flag, and actor matrix (defaults off vs treatment, guest vs signed-in, single vs multi-tenant, empty vs populated state).
+   - **Double-Mock Chasm Map:** explicitly mark every boundary where producer tests mock the consumer and consumer tests mock the producer.
+   - **Read-only live/deployed drift:** when authorized and strictly read-only, check deployed revisions, live schema/records, and guardrail/error telemetry against source.
+2. **Dual Category Benchmark:** Establish a short benchmark using [category-research.md](references/category-research.md) covering both UX/usability standards and engineering/platform/security/regulatory failure modes for this feature category. Turn decisive criteria into explicit checks before dispatching probes.
+3. **Coverage Ledger:** Record concise rows in `coverage.md`: ID, transition/seam, invariant & basis, benchmark criterion, risk, owner, target evidence level (`L1`–`L4`), and status (`exercised`, `source-traced`, or `unverified`). Split partial rows. Name the highest-impact plausible failure and assign an owner even when existing tests are green.
 
-Establish a short [feature-category benchmark](references/category-research.md) for
-every audit. Research common pitfalls and what good looks like using public sources,
-or reuse applicable sourced research. Turn the most relevant criteria into checks
-before allocating work. The coordinator usually handles this directly.
+## 3. Probe in risk-sized waves and exercise the feature
 
-Have the lead trace the full user journey and its dependencies: screens, state transitions,
-services, backend functions, data, lifecycle, and recovery. Establish design intent from
-existing designs, documentation, and consistent app patterns. Label inferred intent.
+1. **Select lenses:** Pick the applicable attack lenses from the 8-Lens Probe Catalog in [probe-catalog.md](references/probe-catalog.md) (Correctness/State, Contracts/Seams, Reliability/Recovery, Data/Caching/Migration, Security/Privacy/Governance, Performance/Resources, Observability/Truthful Metrics, UX/A11y/Friction).
+2. **Control then challenge:** Exercise the ordinary control first, then vary inputs, timing, ordering, actors, or failure points implicated by the trace. Prefer deterministic fixtures, controlled clocks, and scripted sequences over random retries.
+3. **Demand real seams:** Target **L4 (live target runtime)** where permitted and available, or **L3 (paired cross-boundary contract/replay fixture)** when full runtime is unavailable or slow — never settle for L2 double-mocked unit tests. Check persisted state or downstream effects directly; a success toast or HTTP 200 alone proves nothing.
+4. **Exercise the experience (UI or headless):**
+   - *UI/interactive:* exercise entry, completion, loading/empty/error/recovery states, back/cancel, repeated actions, permissions/lifecycle interruptions, representative viewports, text scaling, and accessibility on the authorized host/device queue. Measure critical-path speed; do not equate clean screenshots with usability.
+   - *Headless (API, worker, CLI, SDK):* exercise public entry points, malformed/boundary inputs, caller error contracts, retries/idempotency, cancellation, and downstream state.
+5. **Safety & data handling:** One operator per mutable session; use safe fixtures; redact PII/secrets before sharing logs or screenshots; strictly read-only on production/live systems; real purchases, sends, or external mutations require explicit task authority.
+6. **Pre-verification Dedup & Last-Gap Check:** Before closing discovery, merge duplicate symptoms, prune candidates already fixed on `origin/<default>`, and revisit the highest-impact invariant: *"What failure could still pass every check already run?"* Exercise it if feasible or record the exact gap.
 
-For each important transition in `coverage.md`, record the expected outcome and its
-basis, risk, owner, check, evidence, and status (exercised, source-traced, or unverified).
-Split a row when only part of its behavior was checked. For writes, check the resulting
-state where the user or downstream consumer relies on it. A success banner alone cannot
-establish that a saved change survives reload. Select relevant checks across these areas:
+## 4. Independently verify and synthesize atomic root causes
 
-- Correctness: wrong results, races, stale state, cancellation, duplicates, boundary inputs.
-- Reliability: errors, retries, permissions, offline behavior, lifecycle, partial failures.
-- Performance: critical-path timing, redundant work, resource growth, responsiveness.
-- UX/UI: clarity, navigation, feedback, visual consistency, accessibility, design intent.
-- Observability: stage visibility, error context, correlation, timing, data exposure.
+1. **Independent verification:** Send every unique defect candidate (batched by shared files/evidence) to a fresh verifier who did not discover it. Skip verifier dispatch when there are zero defect candidates.
+2. **Disproof protocol:** Verifiers trace code, inspect safeguards, check reachability through supported entry points, separate product bugs from fixture setup errors, and run focused checks when static reading cannot establish causality.
+3. **Disposition & metadata:** Assign `confirmed`, `rejected`, or `unresolved` (never a confidence score or vote), achieved **Evidence Level (`L0`–`L4`)**, and required **Closure Acceptance Boundary** (`source`, `ci`, `simulator`, `device`, `release`, or `production`). Retain rejected candidates. Materially revised claims require fresh verification.
+4. **Atomic root-cause synthesis:** Consolidate confirmed findings into **atomic root causes** — one issue per cohesive root cause or indivisible contract fix (never bundle unrelated defects into grab-bag mega-issues). Separate Confirmed Defects, Observability Blind Spots, Tactical Improvements, Structural Redesigns (`feature-design`), and Unresolved Risks.
 
-For consequential transitions, write the rule that must hold across the handoff,
-where to observe it, and how the implementation could violate it. Trace normal entry,
-state changes and the final consumer. Inspect the actual assertions in existing tests.
-A test that stops at a mocked handoff leaves the downstream outcome unverified.
+## 5. Track and stabilize first
 
-Choose stress cases from the traced behavior. For a persistent write, interrupt it
-between commit and acknowledgement, retry, then read back the records. For an async
-view, complete an older request after a newer one and inspect the resulting state.
-For stored data, include an older supported record when the reader has changed.
-Use the cases that threaten this feature's rules. Record the highest-impact plausible
-failure and give its check an owner, even when existing tests are green.
+Order all remediation into **Stabilize First** (Wave 0: P0/P1 safety, security/privacy, data loss, core breakages, critical blind spots; Wave 1: contract/timing mismatches, state/concurrency races, error recovery, accessibility blockers) before **Improve Second** (Wave 2+).
 
-## 3. Investigate in waves
+- **Tracking (`track` / `file-beads`):** Follow [evidence-and-beads.md](references/evidence-and-beads.md). Re-verify against `origin/<default>` and existing issues, file one atomic issue per confirmed root cause with `phase:stabilize|improve` and `acceptance-boundary:<boundary>` labels plus `group:<cohort>` / `lane:<repo-lane>` / `blocks` edges, and read back verified IDs. Keep improvements in the report unless tracking enhancements is requested.
+- **Stabilizing (`stabilize` / `harden` / `fix` / `improve-logging`):** Follow [stabilize-and-improve.md](references/stabilize-and-improve.md):
+  1. Fix Wave 0 then Wave 1 root causes using the confirmed finding and acceptance check as the contract.
+  2. Close critical observability blind spots (stages, durations, failure categories, retries, correlation IDs) without hot-path noise, PII, secrets, or raw OCR/images.
+  3. **Promote audit fixtures into permanent regression guards** in the repo test suite so the caught bug class cannot silently return.
+  4. Follow the repository's normal independent review, deterministic checks, and delivery workflow. Mark affected evidence stale and rerun targeted checks.
+  5. **Unmasking Re-Walk:** After blocking fixes land, re-exercise newly reachable downstream states before declaring the feature ready for improvements.
 
-Send self-contained worker packets. Workers inspect and report; they do not modify
-product code, file beads, or overwrite shared artifacts.
+## 6. Improve second
 
-Exercise the ordinary case as a control, then vary the input, timing, actor, or
-failure point implicated by the trace. Prefer a small deterministic fixture, an
-existing clock, or a scripted sequence over repeated random attempts. Observe the
-user result and any relevant persisted state or downstream effect. When execution
-is blocked, trace the full path and record the missing observation.
+Once the feature clears (or is scoped past) the Stabilization Exit Gate in [stabilize-and-improve.md](references/stabilize-and-improve.md), evaluate the stabilized path across the **4 Improvement Pillars**:
+1. **Friction & Effort Reduction:** Walk the successful path in order; inspect every decision, input, and handoff to see whether the system already knows the answer or asks twice, while preserving purposeful friction (consent, reversibility, accessibility, costly-mistake prevention).
+2. **Resilience & Self-Healing:** Replace dead-end errors with stateful in-place recovery, retry preservation, and graceful degradation.
+3. **Measured Performance & Responsiveness:** Cut critical-path latency, redundant calls, and memory/payload bloat backed by measured timings or profiles (label unmeasured speed ideas as hypotheses).
+4. **Architectural & Test Simplification:** Retire dead v1 paths, collapse duplicate guards, and eliminate double-mock seams.
 
-Require a concrete trigger, expected/actual behavior, user impact, source references,
-evidence, and a discriminating check for each candidate. Separate hypotheses and design
-suggestions from demonstrated defects. Require no minimum finding count. Measure speed
-claims or label them as hypotheses.
+Route each worthwhile opportunity:
+- **Tactical / reversible change:** Specify current behavior, smallest concrete change, and a before/after check. When `improve` or `harden` is active, implement it, run the same task and conditions before vs after, and distinguish measured vs predicted benefits.
+- **Structural flow or visual fork:** Emit a **Design Handoff Packet** targeting `feature-design` (or an annotated structural recommendation if `feature-design` is unavailable).
 
-Bundle related lenses that need the same files or fixture. Split work when independent
-questions can proceed in parallel or need different capabilities. Reuse an investigator
-for adjacent follow-up on the same baseline. Pass short packets with evidence pointers.
-Before stopping, revisit the highest-impact rule. Identify the failure that could
-still pass the checks already run. Exercise that case if feasible or mark the gap
-with its consequence and next check. The lead can do this directly.
-Open another wave only for a named coverage gap or unresolved question with a feasible
-check that could change the result. Otherwise stop discovery, preserve duplicate IDs
-and their shared cause, and record what remains unverified.
+## 7. Finish honestly
 
-## 4. Exercise the feature
+Confirm every mapped area has a status, every candidate has a disposition and evidence level, and every confirmed defect has a tracker ID, filing blocker, or report-only disposition. Never claim a feature is bug-free. Present results in this order:
 
-Use the browser, device, or project-required queue appropriate to the feature. For a
-headless feature, exercise its public entry point and downstream outcome. Record the
-host, build/source, fixture, and relevant device or viewport settings.
-
-Exercise entry, completion, loading/empty/error states, recovery, back navigation,
-repeated actions, and relevant permissions/lifecycle transitions. Use representative
-sizes, text scaling, and accessibility checks where applicable. Keep screenshots and
-interaction steps/recordings tied to the assessed source. Measure speed; do not equate
-attractive screenshots with usability.
-
-Walk the successful path once from the user's perspective. In the existing coverage
-notes, reconstruct its required actions in order. For each decision, input, or
-handoff, identify what new information or protection it contributes. Check whether
-the system already knows the answer and whether the user could reach the same
-outcome more directly. Use this baseline when ranking changes. Give more weight
-to effort reproduced on the task than to a speculative addition. For headless features use the caller's equivalent task. Reuse the same trace
-and benchmark for this pass. Check whether the apparent friction serves a real
-purpose such as consent, reversibility, accessibility, or preventing a costly mistake.
-
-For each worthwhile opportunity, show the current experience and the smallest specific
-change: proposed wording, an interaction change, a better default, or fewer steps.
-Connect it to the user's goal and attach a before/after check (for example, can a
-keyboard user recover without re-entering a valid field?). Mark the benefit as
-predicted until tested. If only source is available, name the observation still needed.
-If the evidence supports keeping the flow as it is, explain why.
-
-Give each mutable session one operator at a time. Use safe fixtures and redact
-sensitive data before sharing screenshots, logs, or recordings with workers or Beads.
-When the required runtime is unavailable, continue source review and identify the
-missing scenario and the smallest check that would resolve it. Real purchases, sends,
-and other external effects require task authority.
-
-## 5. Verify independently and adjudicate
-
-Give each unique defect candidate to a verifier who did not discover it. Batch candidates
-with shared dependencies or evidence into one fresh assignment where practical. Skip
-verification dispatch when there are no defect candidates.
-
-Require verifiers to trace the code, inspect safeguards, and attempt to disprove the
-claim. Use focused runtime reproduction/checks when needed. Static confirmation is
-sufficient only when the complete source path establishes the trigger and effect;
-state its limits. Check reachability through a supported entry point and distinguish
-a product failure from fixture setup. An inconclusive or passing attempt at an
-intermittent failure leaves the claim open unless the evidence rules out its trigger.
-Record actual commands and outcomes.
-
-Use `confirmed`, `rejected`, or `unresolved`, with reasons and evidence. Verification is
-not a vote or confidence score. Escalate disputed causality, severity, or design intent
-to the lead. A materially revised claim needs fresh independent verification.
-
-## 6. File confirmed issues
-
-When filing is enabled, the coordinator follows the Beads contract and grouping rules
-in [evidence-and-beads.md](references/evidence-and-beads.md). Create or update one
-issue per confirmed root cause and read back the resulting IDs and relationships.
-
-Ground UX defects in observed behavior and established intent. Include supported improvement
-opportunities in the report by default. File enhancements only when requested. Retain unresolved
-candidates in the report without presenting them as confirmed bug beads.
-If filing is enabled and Beads is unavailable, prepare complete issue records, mark filing blocked, and report
-the limitation. Do not initialize a replacement tracker or claim prepared records are filed.
-
-## 7. Apply requested changes only
-
-For `improve-logging`, have the lead select diagnostics for stages, durations, failure
-categories, retries, cancellation, and correlation. Reuse logging conventions; avoid
-hot-path noise, credentials, images, raw OCR, and sensitive user data. Delegate bounded
-changes after capturing the audit baseline.
-
-When the user asks to improve the feature, implement the selected, in-scope change
-and compare the original and revised paths using the same task and conditions. Report
-what changed and which user benefits still require validation. For a bug fix use the
-confirmed finding and acceptance check as the implementation contract.
-Follow the repository's normal independent review, deterministic checks, and authorized
-delivery workflow. Audit verifier counts do not add an implementation review panel.
-Record assessed and changed/reviewed sources separately. Mark affected evidence stale
-after relevant changes and rerun the targeted checks.
-
-## Finish honestly
-
-Check every mapped area/interaction has a status, every candidate has a disposition,
-and every confirmed issue has a bead ID, filing blocker, or report-only disposition. Report actual assignments,
-substitutions, and unreviewed/runtime-blocked areas. Never claim the feature is bug-free.
-
-Lead with the first change worth making and why. Weigh user impact, strength of
-evidence, and implementation effort where known. Label each item as a verified
-defect or an improvement opportunity. Include the concrete change and how to tell
-whether it helped. If neither is supported, report the outcome and most important gap. Return scope/source, confirmed issues by severity with bead IDs when filed, runtime evidence,
-requested changes/checks, unresolved risks, and artifact paths. Include the main category pitfalls,
-positive criteria, sources, and how the feature performed against them. Retain necessary evidence
-in the project's durable store; temporary screenshots alone are insufficient as the only
-evidence referenced by a long-lived bead.
+1. **Verdict & Baseline Health:** Stabilize vs Improve readiness, assessed commit/snapshot, and live/read-only caveats.
+2. **Stabilize First (Wave 0 & Wave 1):** Confirmed defects by severity/wave, evidence level (`L1`–`L4`), closure boundary, tracker IDs (or filing blocker), and critical observability blind spots.
+3. **Improve Second (Wave 2+):** Ranked tactical improvements (concrete change + before/after check) and `feature-design` Handoff Packets.
+4. **Dual Benchmark Scorecard:** Category pitfalls, positive criteria, public sources, and feature performance.
+5. **Changes Applied & Verification** *(when `stabilize` / `improve` / `harden` ran)*: Changed files/commits, permanent regression tests promoted, unmasking re-walk outcome, and measured before/after delta.
+6. **Gaps, Staffing & Artifacts:** Unresolved risks, runtime-blocked checks, actual agent/model/effort invocations and substitutions, and durable artifact paths (never cite expiring scratch screenshots as the sole evidence for a long-lived issue).
