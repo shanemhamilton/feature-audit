@@ -14,7 +14,7 @@ Modes: <audit | track | stabilize | improve | harden>
 Host & Device Placement: <agent host, browser/emulator/queued device status, read-only live access>
 Routes & Capacity: <role -> model/effort, max concurrency>
 Phase & Blockers: <current phase, active blockers>
-Artifacts: <coverage.md, candidates/, verdicts/, evidence/, beads.md>
+Artifacts: <coverage.md, candidates/, verdicts/, evidence/, beads.md or tracker.md>
 ```
 
 ### `coverage.md`

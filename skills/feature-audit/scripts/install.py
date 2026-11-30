@@ -90,7 +90,9 @@ def atomic_update(source, destination, expected):
             if manifest(destination) != expected:
                 raise ValueError("Updated copy did not match the source")
         except Exception:
-            if destination.exists():
+            if destination.is_symlink():
+                destination.unlink()
+            elif destination.exists():
                 shutil.rmtree(destination)
             if backup.exists():
                 backup.rename(destination)

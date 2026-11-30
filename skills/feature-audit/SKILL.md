@@ -67,7 +67,7 @@ Load reference files only when needed:
 
 Order all remediation into **Stabilize First** (Wave 0: P0/P1 safety, security/privacy, data loss, core breakages, critical blind spots; Wave 1: contract/timing mismatches, state/concurrency races, error recovery, accessibility blockers) before **Improve Second** (Wave 2+).
 
-- **Tracking (`track` / `file-beads`):** Follow [evidence-and-beads.md](references/evidence-and-beads.md). Re-verify against `origin/<default>` and existing issues, file one atomic issue per confirmed root cause with `phase:stabilize|improve` and `acceptance-boundary:<boundary>` labels plus `group:<cohort>` / `lane:<repo-lane>` / `blocks` edges, and read back verified IDs. Keep improvements in the report unless tracking enhancements is requested.
+- **Tracking (`track` / `file-beads`):** Follow [evidence-and-beads.md](references/evidence-and-beads.md). Re-verify against `origin/<default>` and existing issues, file one atomic issue per confirmed root cause with `phase:stabilize|improve` and `boundary:<boundary>` labels plus `group:<cohort>` / `lane:<repo-lane>` / `blocks` edges, and read back verified IDs. Keep improvements in the report unless tracking enhancements is requested.
 - **Stabilizing (`stabilize` / `harden` / `fix` / `improve-logging`):** Follow [stabilize-and-improve.md](references/stabilize-and-improve.md):
   1. Fix Wave 0 then Wave 1 root causes using the confirmed finding and acceptance check as the contract.
   2. Close critical observability blind spots (stages, durations, failure categories, retries, correlation IDs) without hot-path noise, PII, secrets, or raw OCR/images.
