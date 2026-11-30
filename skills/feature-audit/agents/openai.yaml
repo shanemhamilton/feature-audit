@@ -1,4 +1,4 @@
 interface:
   display_name: "Feature Audit"
-  short_description: "Find UI improvements, user friction, and verified defects"
-  default_prompt: "Use $feature-audit to audit this feature, recommend the most useful improvements, and independently verify defects."
+  short_description: "Dig into any feature, stabilize defects first, then improve it"
+  default_prompt: "Use $feature-audit to map this feature end to end, verify root-cause defects to stabilize the baseline first, and then recommend or apply concrete improvements."

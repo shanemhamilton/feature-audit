@@ -1,42 +1,18 @@
 # Research the feature category
 
-Establish what good looks like for this kind of feature before judging the implementation.
-Use public evidence. This pass belongs in every feature audit and usually fits in the
-coordinator's work. Reuse an existing sourced benchmark after checking that its sources
-still apply to this audience, platform and task. Access to private customer records is
-unnecessary.
+Establish what good looks like — and how this category commonly fails in production — before judging the implementation. Use public evidence. This pass belongs in every feature audit and usually fits in the coordinator's work. Reuse an existing sourced benchmark after checking that its sources still apply to this audience, platform, architecture, and task. Private customer records are unnecessary.
 
-## Build a short benchmark
+## Build a dual benchmark (UX + Engineering)
 
-1. Describe the category in generic terms, such as recovering a draft after connectivity
-   loss or choosing an appointment across time zones. Search by task and failure mode.
-   Keep internal feature names, logs, and user details out of search queries.
-2. Find sources that answer both questions: where do users commonly run into trouble,
-   and what observable behavior makes the task work well? Prefer published usability
-   research for patterns, current platform guidance or applicable standards for
-   expectations, and documented implementations for examples. Public firsthand accounts
-   can reveal a failure mode. Open the underlying source and check its context.
-3. Match the strength of each claim to the evidence. Independent reports or a relevant
-   study can support a recurring pain point. A syndicated account is one observation.
-   One product's design illustrates a choice. A platform recommendation supports a
-   criterion within its scope. Neither establishes prevalence. If sources disagree,
-   identify the condition or tradeoff that matters here.
-4. Select the few criteria that would materially change the audit. Give each a source
-   link, a specific pitfall, a positive user outcome, and a discriminating check.
-   Stop looking when additional examples repeat the same criteria. If public research
-   is unavailable, use any applicable sourced material already on hand and label
-   remaining criteria provisional. Continue the audit and disclose the gap.
+1. **Describe the category in generic terms** by task and failure mode, such as *recovering a draft after connectivity loss*, *idempotent payment/booking retries*, or *camera preview readiness and barcode lookup*. Keep internal feature names, logs, and user details out of search queries.
+2. **Research both dimensions:**
+   - **UX, accessibility & domain rules:** Where do users get stuck or lose confidence, and what observable interaction makes the task succeed? Prefer usability research (e.g., GOV.UK, Baymard, NN/g), WCAG 2.2 / Apple HIG / Android accessibility guidance, and domain/regulatory rules (e.g., FDA labeling, GDPR consent).
+   - **Engineering & reliability failure modes:** What technical pitfalls break this category under load, retries, concurrency, schema drift, or abuse? Prefer official platform/API docs (e.g., AVFoundation, HTTP idempotency, OWASP) and documented postmortems.
+3. **Calibrate claims to source strength:** Independent studies or specifications support recurring failure modes or required semantics; a single product or postmortem illustrates one design choice or hazard; a platform recommendation holds within its scope. Open underlying sources and verify context. If sources conflict, record the tradeoff that applies here.
+4. **Select decisive criteria:** Choose the few UX and engineering criteria that would materially change the audit. Give each a source link, specific pitfall, positive outcome, and discriminating check. Stop searching once additional sources repeat the same criteria. If public research is unavailable, label remaining criteria **provisional**, continue, and disclose the gap.
 
-## Use the benchmark in the scan
+## Apply the benchmark in the scan
 
-Attach each applicable criterion to a journey or coverage row before dispatch. Record
-whether the assessed feature meets it, misses it, or still needs evidence. For example,
-a scheduling audit might ask whether a traveler can identify an appointment's time
-zone before confirming, then reopen the appointment from another zone and verify the
-intended instant. This illustrates a testable criterion; establish its relevance from
-the sources for the actual audit.
+Attach each benchmark criterion to a `coverage.md` row before dispatching probes. Record whether the assessed feature **meets it**, **misses it**, or **needs evidence**.
 
-Report the main pitfalls beside what good looks like, the source, and what happened
-in the assessed feature. Distinguish an observed defect with established impact from a
-design opportunity or a difference in convention. Independently verify defect candidates
-before filing. Keep other opportunities in the report unless the user requests tracking.
+Report the main pitfalls beside what good looks like, the source, and what the feature actually did. Separate a verified defect (violated contract, lost data, blocked journey, broken accessibility) from an improvement opportunity or convention difference. Independently verify defect candidates before filing or fixing.
