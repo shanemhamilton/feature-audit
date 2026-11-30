@@ -12,6 +12,7 @@
 - Added stabilization waves, Stabilization Exit Gate, permanent regression fixture promotion, unmasking re-walks, a 4-pillar improvement engine with before/after delta proof, and a structured Design Handoff Packet to `feature-design` (`references/stabilize-and-improve.md`).
 - Enforced atomic root-cause issue sizing, pre-filing `origin/main` + dedup gates, `bead-burndown` phase/boundary labels, and graceful non-Beads tracker support.
 - Added `--diff` and atomic `--update` modes to `scripts/install.py` and updated `references/installation.md` with risk-sized example prompts.
+- Updated the marketing site (`docs/index.html`, `docs/styles.css`), `README.md`, and `examples/reservation-retry/README.md` to showcase modes, 8 adversarial lenses, and the L0–L4 evidence ladder.
 
 ## [1.1.0] - 2026-11-28
 
