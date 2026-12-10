@@ -1,6 +1,10 @@
 # Changelog
 
-## [Unreleased]
+## [2.0.1] - 2026-12-10
+
+### Added
+
+- Added the MIT license to the repository and both installable skills, including the Feature Audit release ZIP contents.
 
 ## [2.0.0] - 2026-11-30
 
