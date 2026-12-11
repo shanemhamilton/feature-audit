@@ -10,7 +10,7 @@
   background: white;
 }
 * { box-sizing: border-box; }
-body { margin: 0; font-size: 1.0625rem; line-height: 1.6; }
+body { margin: 0; font-size: 1.0625rem; line-height: 1.6; overflow-wrap: anywhere; }
 .wrap { width: min(66rem, calc(100% - 3rem)); margin-inline: auto; }
 a { color: var(--accent); text-underline-offset: .22em; }
 a:hover { text-decoration-thickness: 2px; }

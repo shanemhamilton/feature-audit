@@ -3,6 +3,7 @@
 
 import argparse
 import hashlib
+import os
 from pathlib import Path
 import shutil
 import sys
@@ -94,20 +95,26 @@ def atomic_update(source, destination, expected):
             shutil.copytree(source, copy)
             if manifest(copy) != expected:
                 raise ValueError("Staged copy did not match the source")
-            destination.rename(backup)
+            # Keep the staged directory identity so rollback only moves our copy.
+            staged = copy.stat()
             try:
+                destination.rename(backup)
                 copy.rename(destination)
                 if manifest(destination) != expected:
                     raise ValueError("Updated copy did not match the source")
-            except Exception as err:
-                try:
-                    remove_path(destination)
-                    if backup.exists():
+            except (Exception, KeyboardInterrupt) as err:
+                if backup.exists():
+                    try:
+                        if destination.exists() or destination.is_symlink():
+                            if not os.path.samestat(staged, destination.lstat()):
+                                raise FileExistsError(f"Another path occupies {destination}")
+                            destination.rename(copy)
                         backup.rename(destination)
-                except Exception as rollback_err:
-                    raise OSError(
-                        f"{err}; rollback failed, backup preserved at {backup}: {rollback_err}"
-                    ) from err
+                    except (Exception, KeyboardInterrupt) as rollback_err:
+                        if backup.exists():
+                            raise OSError(
+                                f"Rollback failed. Backup preserved at {backup}. {rollback_err}"
+                            ) from err
                 raise
             shutil.rmtree(backup_parent)
     finally:
@@ -145,6 +152,19 @@ def main():
                 destination = home / relative / source.name
                 check_parents(destination, home)
                 exists = destination.exists() or destination.is_symlink()
+                if not exists:
+                    backups = [
+                        str(directory / source.name)
+                        for directory in sorted(destination.parent.glob(f".{source.name}-backup-*"))
+                        if not directory.is_symlink()
+                        and not (directory / source.name).is_symlink()
+                        and (directory / source.name).is_dir()
+                    ]
+                    if backups:
+                        raise ValueError(
+                            f"Missing {destination}. Found backups at {', '.join(backups)}. "
+                            "If no update is running, inspect the backups and restore the original before retrying."
+                        )
                 current = manifest(destination) if exists else None
                 differs = exists and current != expected
                 if differs and not args.diff and not args.update:

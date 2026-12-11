@@ -12,7 +12,9 @@ Install in your project with the skills CLI.
 npx skills add shanemhamilton/feature-audit --skill feature-audit
 ```
 
-You can also [download the skill ZIP](https://github.com/shanemhamilton/feature-audit/releases/latest/download/feature-audit.zip). Extract it, open the extracted `feature-audit` directory, and run `python3 scripts/install.py --dry-run` to preview the destinations. Use `--apply` to install, `--diff` to inspect changes, and `--apply --update` to upgrade an existing install safely.
+Update a Skills CLI install from the same project directory with `npx skills update feature-audit --project`. If you installed with `--global`, use `--global` in place of `--project`.
+
+To install a user-level copy with Python, [download the skill ZIP](https://github.com/shanemhamilton/feature-audit/releases/latest/download/feature-audit.zip). Extract it, open the extracted `feature-audit` directory, and run `python3 scripts/install.py --dry-run` to preview the destinations. Use `--apply` to install, `--diff` to inspect changes, and `--apply --update` to upgrade a user-level copy installed with Python.
 
 ### Install or upgrade from a clone
 
@@ -30,7 +32,7 @@ To install for Codex, run the following command. Use `--harness claude` or `--ha
 python3 skills/feature-audit/scripts/install.py --apply --harness codex
 ```
 
-To check and safely upgrade existing user-level installs:
+To check and upgrade a user-level copy installed with Python, run the following commands.
 
 ```sh
 python3 skills/feature-audit/scripts/install.py --diff
